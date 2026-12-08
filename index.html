@@ -366,24 +366,13 @@ svg text{font-family:var(--sans)}
 .md .s1{background:rgba(239,68,68,.16)!important;color:#fca5a5!important}
 .md .hi.ok i,.md .hi.warn i{color:#08111d!important}
 
-/* section-level HUD for the showcase areas */
-section#work,section#fit,section#migration{position:relative;overflow:hidden;border-color:rgba(45,212,191,.2)!important;
- background:linear-gradient(rgba(45,212,191,.05) 1px,transparent 1px) 0 0/32px 32px,linear-gradient(90deg,rgba(45,212,191,.05) 1px,transparent 1px) 0 0/32px 32px,radial-gradient(110% 80% at 80% 0%,#123a52 0%,#0b1726 55%,#070f1a 100%)!important}
-section#work::before,section#fit::before,section#migration::before{content:"";position:absolute;width:900px;height:900px;left:-300px;top:-420px;border-radius:50%;
- background:conic-gradient(from 0deg,rgba(45,212,191,.16),transparent 14%,transparent);animation:hudSweep 10s linear infinite;pointer-events:none;
- -webkit-mask:radial-gradient(circle,#000 0 69%,transparent 70%);mask:radial-gradient(circle,#000 0 69%,transparent 70%)}
-section#work>.wrap,section#fit>.wrap,section#migration>.wrap{position:relative;z-index:1}
-section#work .sh h2,section#fit .sh h2,section#migration .sh h2{color:#e6f6f3}
-section#work .sh p,section#fit .sh p,section#migration .sh p{color:#9fb6c8}
-section#work .kick,section#fit .kick,section#migration .kick{color:#2dd4bf;font-family:var(--mono)}
-section#work .kick::before,section#fit .kick::before,section#migration .kick::before{content:"● ";color:#22c55e;animation:hudBlink 1.6s infinite}
 #sf .rt{background:#0d1b2a!important;color:#bfe9e3!important;border:1px solid rgba(45,212,191,.35)!important;font-family:var(--mono)}
 #sf .rt:hover{border-color:#2dd4bf!important;box-shadow:0 0 14px rgba(45,212,191,.35)}
 #sf .rt.on{background:linear-gradient(135deg,#0f766e,#14b8a6)!important;color:#fff!important;border-color:#5eead4!important;box-shadow:0 0 18px rgba(45,212,191,.45)}
 #work .s.lock{background:rgba(13,27,42,.6)!important;border:1px dashed rgba(245,158,11,.45)!important;color:#9fb6c8}
 #work .s.lock h4{color:#fde68a}#work .s.lock .go{color:#f59e0b;font-family:var(--mono)}
 #work .s.lock .sc{background:rgba(245,158,11,.12)!important;color:#fbbf24!important}
-@media (prefers-reduced-motion:reduce){section#work::before,section#fit::before,section#migration::before,#migMap::before,#migMap::after,#fit .rp>.box::before,#fit .rp>.box::after,.md::before,#snap::before,#work .s,#work .s::after{animation:none!important}}
+@media (prefers-reduced-motion:reduce){#migMap::before,#migMap::after,#fit .rp>.box::before,#fit .rp>.box::after,.md::before,#snap::before,#work .s,#work .s::after{animation:none!important}}
 </style>
 <script type="application/ld+json">{"@context": "https://schema.org", "@type": "Person", "name": "Charlie Bato Datuin", "jobTitle": "Network and Systems Engineer", "url": "https://scour-radar.github.io/charlie-datuin-portfolio/", "address": {"@type": "PostalAddress", "addressLocality": "Dubai", "addressCountry": "AE"}, "sameAs": ["https://portfolio-charlie-datuin.pages.dev/", "https://www.linkedin.com/in/charlie-datuin-a6900a235"], "knowsAbout": ["IT Operations", "IT Infrastructure", "Network Administration", "Systems Administration", "IT Security", "VoIP", "IT Service Management", "Active Directory", "Windows Server", "Microsoft 365", "Fortinet FortiGate", "SIEM", "Windows Deployment and Imaging", "IT Automation", "Local LLMs", "Prompt Engineering", "AI Agents", "AI-Assisted Development", "PowerShell", "Python", "Bash"]}</script>
 </head>
