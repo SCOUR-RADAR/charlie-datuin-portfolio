@@ -372,6 +372,16 @@ svg text{font-family:var(--sans)}
 #work .s.lock{background:rgba(13,27,42,.6)!important;border:1px dashed rgba(245,158,11,.45)!important;color:#9fb6c8}
 #work .s.lock h4{color:#fde68a}#work .s.lock .go{color:#f59e0b;font-family:var(--mono)}
 #work .s.lock .sc{background:rgba(245,158,11,.12)!important;color:#fbbf24!important}
+
+.md .tbar{display:flex;justify-content:space-between;gap:10px;font:12px var(--mono);color:#5eead4;border-bottom:1px solid rgba(45,212,191,.25);padding:0 0 10px;margin:-4px 34px 14px 0}
+.md .tst{color:#22c55e;animation:hudBlink 1.8s infinite}
+.md .tguide{display:grid;gap:8px;margin:12px 0 16px;padding:14px 16px;border:1px solid rgba(45,212,191,.25);border-radius:12px;background:rgba(8,17,29,.55);font-size:14.5px;color:#c7d6e2}
+.md .tguide .tl{display:inline-block;min-width:150px;font:700 11.5px var(--mono);letter-spacing:.06em;text-transform:uppercase;color:#fbbf24;margin-right:8px}
+.md .tsk i{display:inline-block;font-style:normal;font:12px var(--mono);color:#99f6e4;background:rgba(20,184,166,.14);border:1px solid rgba(45,212,191,.3);border-radius:6px;padding:1px 8px;margin:2px 6px 2px 0}
+.md .tfoot{margin-top:16px;padding-top:10px;border-top:1px dashed rgba(45,212,191,.25);font:12px var(--mono);color:#7f97ab}
+.md .hint{display:none}.md .hint[style*="block"]{display:block}
+.md .hint b:first-child{color:#fbbf24}
+@media(max-width:640px){.md .tguide .tl{display:block;margin-bottom:2px}}
 @media (prefers-reduced-motion:reduce){#migMap::before,#migMap::after,#fit .rp>.box::before,#fit .rp>.box::after,.md::before,#snap::before,#work .s,#work .s::after{animation:none!important}}
 </style>
 <script type="application/ld+json">{"@context": "https://schema.org", "@type": "Person", "name": "Charlie Bato Datuin", "jobTitle": "Network and Systems Engineer", "url": "https://scour-radar.github.io/charlie-datuin-portfolio/", "address": {"@type": "PostalAddress", "addressLocality": "Dubai", "addressCountry": "AE"}, "sameAs": ["https://portfolio-charlie-datuin.pages.dev/", "https://www.linkedin.com/in/charlie-datuin-a6900a235"], "knowsAbout": ["IT Operations", "IT Infrastructure", "Network Administration", "Systems Administration", "IT Security", "VoIP", "IT Service Management", "Active Directory", "Windows Server", "Microsoft 365", "Fortinet FortiGate", "SIEM", "Windows Deployment and Imaging", "IT Automation", "Local LLMs", "Prompt Engineering", "AI Agents", "AI-Assisted Development", "PowerShell", "Python", "Bash"]}</script>
@@ -1530,8 +1540,19 @@ var ov=$('#ov'),md=$('#md');
 function close(){ov.classList.remove('on');md.innerHTML='';document.body.style.overflow=''}
 ov.onclick=function(e){if(e.target===ov)close()};
 document.addEventListener('keydown',function(e){if(e.key==='Escape')close()});
+
+var GUIDE={
+ term:['Press any ▶ command. It runs in a simulated terminal with made-up output.','Under the output, <b>What it tells me</b> explains the finding and my next step.'],
+ check:['Press ▶ Run. Each line is checked one after another.','<b style="color:#22c55e">✓ green</b> = passed. <b style="color:#f59e0b">! amber</b> = needs action, and the note says what I do about it. The summary at the end gives the total.'],
+ flow:['Step through with <b>Next</b>. Press <b>Why this step?</b> to see my reasoning.','The progress bar shows where you are. The last step is how the case gets closed.'],
+ tree:['Pick what you see at each question, the way a user would describe it.','The diagnosis shows the likely cause and the next moves I make, in order.'],
+ tabs:['Click each tab to move through the plan.','Each tab covers one part: what changes, what could break, how I prepare, who owns what.'],
+ cases:['Pick an issue from the list.','<b>Check</b> = what I look at first. <b>Fix</b> = what solves it. <b>Prevent</b> = what stops it coming back.']};
+var SKILLS={carrier:'MPLS · VPN · CPE routers · Escalation',remote:'Remote support · Time zones · User comms',infra:'AD · GPO · WSUS · SIEM · Proxmox',mig:'Project planning · Cabling · Cutover',desk:'Triage · End-user support',mon:'Monitoring · Failover · Alerting',wifi:'Wi-Fi · RF · Troubleshooting',subnet:'IP planning · Subnetting',cctv:'CCTV · NVR · PoE',health:'Daily ops · Backups · Patching',triage:'Triage · Evidence · Escalation',release:'Release readiness · Risk',call:'VoIP · SIP · Call tracing',cmd:'Network CLI · DNS · Routing',tickets:'Ticketing · Documentation',siem:'SIEM · Incident handling · Containment',seccmd:'Forensics · Windows CLI · Threat hunting',harden:'Endpoint hardening · BitLocker · Defender',attack:'MITRE-style defence · Detection',ir:'Incident response · Ransomware',deploy:'WinPE · WIM · OOBE · Winget',adlab:'Active Directory · PowerShell · GPO',weblab:'Browser DevTools · HTTP errors',sitelab:'Multi-site · VPN · Firewall',ai:'Local LLM · Ollama · Python · Flask',backup:'Backup · Restore testing · DR'};
+function guide(s){var g=GUIDE[s.k]||['Click around: every part is interactive.','Each result explains what it means and what I would do next.'];
+ return '<div class="tguide"><div><span class="tl">What this is</span>'+s.d+'</div><div><span class="tl">How to use it</span>'+g[0]+'</div><div><span class="tl">Reading the results</span>'+g[1]+'</div>'+(SKILLS[s.id]?'<div><span class="tl">Skills shown</span><span class="tsk">'+SKILLS[s.id].split(' · ').map(function(k){return '<i>'+k+'</i>'}).join('')+'</span></div>':'')+'</div>'}
 function open(i,pre){var s=SAM[i];
- md.innerHTML='<button class="x" aria-label="Close">✕</button><h3>'+s.t+'</h3><p class="d">'+s.d+'</p><div id="v"></div>';
+ md.innerHTML='<button class="x" aria-label="Close">✕</button><div class="tbar"><span>root@lab:~$ ./run '+s.id+'</span><span class="tst">● LIVE · '+s.c.toUpperCase()+'</span></div><h3>'+s.t+'</h3>'+guide(s)+'<div id="v"></div><div class="tfoot">Made-up data for demonstration. The real cases behind it are better shown in an interview.</div>';
  $('.x',md).onclick=close;ov.classList.add('on');document.body.style.overflow='hidden';R[s.k]($('#v',md),s,pre)}
 
 var R={
